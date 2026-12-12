@@ -1,5 +1,5 @@
 ---
-title: 给 Coopanion 写了个扩展：东西下完、进程跑完，它会来叫我
+title: Coopanion 扩展：完成提醒（completion-watch）
 date: 2026-12-12 18:00:00
 tags:
   - Coopanion
@@ -8,12 +8,12 @@ tags:
   - 开源
 categories:
   - 技术
-description: 一个 Coopanion World：盯下载目录和进程，文件落盘或进程退出时立刻推送事件，让模型不用 Start-Sleep 猜时间。
+description: Coopanion 扩展 completion-watch（完成提醒）：盯下载目录和进程，文件落盘或进程退出时立刻推送事件，让模型不用 Start-Sleep 猜时间。
 ---
 
-我平时让 AI 帮我起后台下载、跑长任务，最烦的一步是「等」：`Start-Sleep 30` 猜一下、猜早了没下完、猜晚了白等，或者干脆设个闹钟过十分钟回来问一遍。
+**completion-watch**（中文名「完成提醒」）是一个 Coopanion 扩展。它在「你等的那个东西结束」的那一秒推一条 `trigger: 'flush'` 事件，把模型直接叫醒，不用再 `Start-Sleep` 猜时间。
 
-所以花一天写了个 Coopanion 扩展，叫 **完成提醒**（`completion-watch`）。它在「你等的那个东西结束」的那一秒推一条 `trigger: 'flush'` 事件，把模型直接叫醒。
+写它的起因很具体：让 AI 帮忙起后台下载、跑长任务时，等的这一段只能靠 `Start-Sleep` 估、或者设个闹钟过几分钟回来问一遍，估早了没下完，估晚了白等。
 
 仓库：<https://github.com/YizhimiaoYa-QAQ/cortico-world-completion-watch>
 
